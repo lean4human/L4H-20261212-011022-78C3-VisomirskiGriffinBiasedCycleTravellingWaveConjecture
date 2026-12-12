@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-011022-78C3-VisomirskiGriffinBiasedCycleTravellingWaveConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such $n,a,D$, suppose that either $n$ is odd and $a<0$, or $n\\ge 5$ and $a>0$. Does the travelling-wave system undergo a Hopf bifurcation with a limit cycle at the uniform equilibrium as the speed parameter $c$ varies?\n\nMore precisely, is there a speed $c_0\\ne 0$ at which a simple pair of eigenvalues $\\pm i\\omega$, with $\\omega>0$, crosses the imaginary axis with nonzero derivative of its real part and all other eigenvalues lie off the imaginary axis? On one side of $c_0$, for every nonzero speed $c$ sufficiently close to $c_0$, the conjecture requires a nonconstant periodic solution $(U,V)$ whose orbit is isolated among periodic orbits at that speed. The profiles must satisfy $U_i(z)>0$ for all $i,z$ and $\\sum_i U_i(z)=1$ for all $z$. As $c$ tends to $c_0$ on that side, the orbits can be chosen to approach the uniform equilibrium uniformly in $z$, with least periods tending to $2\\pi/\\omega$.\n\nEach such orbit gives a nonconstant travelling-wave solution $u_i(x,t)=U_i(x+ct)$ of the spatial replicator equation.",
+          "title": "Visomirski–Griffin conjecture on travelling waves in biased cycles",
+          "value": "The conjecture asks whether the mechanism observed in small cycles extends to the stated ranges of cycle length and bias. It links the birth of periodic orbits in the travelling-wave system to the existence of travelling waves in the spatial replicator equation."
+        },
+        "zh": {
+          "statement": "对每组上述 $n,a,D$，假设 $n$ 为奇数且 $a<0$，或者 $n\\ge 5$ 且 $a>0$。随波速参数 $c$ 变化，行波系统是否在均匀平衡处发生带极限环的 Hopf 分岔？\n\n具体而言，是否存在波速 $c_0\\ne 0$，使一对单特征值 $\\pm i\\omega$（$\\omega>0$）横穿虚轴，实部对波速的导数非零，且其余特征值均位于虚轴之外？猜想要求在 $c_0$ 的某一侧，对每个充分接近 $c_0$ 的非零波速 $c$，都有非常值周期解 $(U,V)$，且其轨道在该波速的周期轨道中孤立。对所有 $i,z$ 须有 $U_i(z)>0$，且对所有 $z$ 须有 $\\sum_i U_i(z)=1$。当 $c$ 从该侧趋向 $c_0$ 时，可以选取在 $z$ 上一致趋向均匀平衡的轨道，其最小正周期趋向 $2\\pi/\\omega$。\n\n每条这样的轨道给出空间复制子方程的一个非常值行波解 $u_i(x,t)=U_i(x+ct)$。",
+          "title": "Visomirski–Griffin 有偏环行波猜想",
+          "value": "该猜想询问小环中出现的行波机制是否推广到指定的环长和偏置范围，并将行波系统中周期轨道的产生与空间复制子方程的行波存在性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Visomirski",
+          "Christopher Griffin"
+        ],
+        "locator": "Section Three, Generalizations and Conjecture, Conjecture One, pages fourteen and fifteen. Section Two defines the biased cycle and Section Three gives the spatial and travelling-wave equations.",
+        "path": "README.md",
+        "prior_credit": "Visomirski and Griffin posed the general conjecture and give the five-cycle and six-cycle analyses in Section Three. They cite Griffin, Mummah and deForest for the negative-bias three-cycle and Griffin, Feng and Wu for related higher-order interactions. The authors leave the general Hopf and limit-cycle argument for future work.",
+        "revision": "a8d0ab13fc923b1ab28a080ca48d23cba82086fc",
+        "sha256": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a"
+      },
+      "state": "preparing",
+      "target_digest": "e0ddf5b2a50409872255f1a7e2c8a69fa0e8b6f636ebf9cae78c108876e2774e"
+    }
+  }
 }
