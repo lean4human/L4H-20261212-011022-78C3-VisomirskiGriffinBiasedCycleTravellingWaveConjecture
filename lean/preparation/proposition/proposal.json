@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ be an integer with $n\\ne 4$. Use indices modulo $n$. The bias $a$ and the diffusion coefficient $D$ are real, with $a>-1$ and $D>0$.",
+      "id": "parameter-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a D : ℝ),\n    3 ≤ n → n ≠ 4 → -1 < a → 0 < D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $n,a,D$, suppose that either $n$ is odd and $a<0$, or $n\\ge 5$ and $a>0$. Does the travelling-wave system undergo a Hopf bifurcation with a limit cycle at the uniform equilibrium as the speed parameter $c$ varies?",
+      "id": "bias-and-parity",
+      "lean_fragment": "  ∀ (n : ℕ) (a D : ℝ),\n    3 ≤ n → n ≠ 4 → -1 < a → 0 < D →\n    ((Odd n ∧ a < 0) ∨ (0 < a ∧ 5 ≤ n)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The directed-cycle payoff matrix $A$ acts by $(Au)_i=(1+a)u_{i-1}-u_{i+1}$. Put $F_i(u)=u_i((Au)_i-u^{\\mathsf T}Au)$.",
+      "id": "cyclic-reaction",
+      "lean_fragment": "    let Phase := (Fin n → ℝ) × (Fin n → ℝ)\n    let previous : Fin n → Fin n := fun i =>\n      ⟨(i.val + (n - 1)) % n, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩\n    let next : Fin n → Fin n := fun i =>\n      ⟨(i.val + 1) % n, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩\n    let payoff : (Fin n → ℝ) → Fin n → ℝ := fun u i =>\n      (1 + a) * u (previous i) - u (next i)\n    let meanPayoff : (Fin n → ℝ) → ℝ := fun u =>\n      Finset.univ.sum (fun i : Fin n => u i * payoff u i)\n    let field : ℝ → Phase → Phase := fun c q =>\n      (q.2, fun i => (c * q.2 i - q.1 i * (payoff q.1 i - meanPayoff q.1)) / D)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The one-dimensional spatial replicator equation is\n$$\\partial_t u_i=F_i(u)+D\\,\\partial_x^2u_i.$$\nWith $z=x+ct$, the travelling-wave system at speed parameter $c\\in\\mathbb R$ is\n$$U_i'=V_i,\\qquad D V_i'=cV_i-F_i(U),$$\nwhere primes denote differentiation in $z$. Its uniform equilibrium is $U_i=1/n$ and $V_i=0$ for every $i$.",
+      "id": "travelling-wave-system",
+      "lean_fragment": "    let field : ℝ → Phase → Phase := fun c q =>\n      (q.2, fun i => (c * q.2 i - q.1 i * (payoff q.1 i - meanPayoff q.1)) / D)\n    let equilibrium : Phase := (fun _ => 1 / (n : ℝ), fun _ => 0)\n    let periodicSolution : ℝ → (ℝ → Phase) → ℝ → Prop := fun c orbit period =>\n      0 < period ∧ Function.Periodic orbit period ∧\n        (∃ x y : ℝ, orbit x ≠ orbit y) ∧\n        ∀ x : ℝ, HasDerivAt orbit (field c (orbit x)) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its uniform equilibrium is $U_i=1/n$ and $V_i=0$ for every $i$.",
+      "id": "uniform-equilibrium",
+      "lean_fragment": "    let field : ℝ → Phase → Phase := fun c q =>\n      (q.2, fun i => (c * q.2 i - q.1 i * (payoff q.1 i - meanPayoff q.1)) / D)\n    let equilibrium : Phase := (fun _ => 1 / (n : ℝ), fun _ => 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, is there a speed $c_0\\ne 0$ at which a simple pair of eigenvalues $\\pm i\\omega$, with $\\omega>0$, crosses the imaginary axis with nonzero derivative of its real part and all other eigenvalues lie off the imaginary axis?",
+      "id": "simple-hopf-crossing",
+      "lean_fragment": "    let modeValue : Fin n → ℂ := fun k =>\n      if k.val = 0 then Complex.ofReal (-a / (n : ℝ)) else\n        let angle : ℝ := 2 * Real.pi * (k.val : ℝ) / (n : ℝ)\n        Complex.ofReal (a * Real.cos angle / (n : ℝ)) -\n          Complex.ofReal ((2 + a) * Real.sin angle / (n : ℝ)) * Complex.I\n    let characteristic : Fin n → ℝ → ℂ → ℂ := fun k c eigenvalue =>\n      Complex.ofReal D * eigenvalue ^ 2 - Complex.ofReal c * eigenvalue + modeValue k\n    ∃ c₀ ω : ℝ, c₀ ≠ 0 ∧ 0 < ω ∧\n      let criticalEigenvalue := Complex.ofReal ω * Complex.I\n      (∃ (mode : Fin n) (eigenvalue : ℝ → ℂ) (slope : ℝ),\n        eigenvalue c₀ = criticalEigenvalue ∧\n        ContinuousAt eigenvalue c₀ ∧\n        HasDerivAt (fun c => (eigenvalue c).re) slope c₀ ∧ slope ≠ 0 ∧\n        2 * Complex.ofReal D * criticalEigenvalue - Complex.ofReal c₀ ≠ 0 ∧\n        (∀ k : Fin n, characteristic k c₀ criticalEigenvalue = 0 → k = mode) ∧\n        (∀ (k : Fin n) (β : ℝ),\n          characteristic k c₀ (Complex.ofReal β * Complex.I) = 0 → β = ω ∨ β = -ω) ∧\n        ∃ radius : ℝ, 0 < radius ∧\n          ∀ c : ℝ, |c - c₀| < radius → characteristic mode c (eigenvalue c) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On one side of $c_0$, for every nonzero speed $c$ sufficiently close to $c_0$, the conjecture requires a nonconstant periodic solution $(U,V)$ whose orbit is isolated among periodic orbits at that speed. The profiles must satisfy $U_i(z)>0$ for all $i,z$ and $\\sum_i U_i(z)=1$ for all $z$. As $c$ tends to $c_0$ on that side, the orbits can be chosen to approach the uniform equilibrium uniformly in $z$, with least periods tending to $2\\pi/\\omega$.",
+      "id": "one-sided-limit-cycles",
+      "lean_fragment": "      ∃ side : ℝ, (side = 1 ∨ side = -1) ∧\n        ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n          ∀ c : ℝ, 0 < side * (c - c₀) → side * (c - c₀) < δ →\n            ∃ (orbit : ℝ → Phase) (period : ℝ), c ≠ 0 ∧\n              periodicSolution c orbit period ∧\n              (∀ p : ℝ, 0 < p → Function.Periodic orbit p → period ≤ p) ∧\n              |period - 2 * Real.pi / ω| < ε ∧\n              (∀ x : ℝ, ‖orbit x - equilibrium‖ < ε ∧\n                (∀ i : Fin n, 0 < (orbit x).1 i) ∧\n                Finset.univ.sum (orbit x).1 = 1) ∧\n              ∃ neighborhood : Set Phase,\n                IsOpen neighborhood ∧ Set.range orbit ⊆ neighborhood ∧\n                ∀ (other : ℝ → Phase) (p : ℝ), periodicSolution c other p →\n                  Set.range other ⊆ neighborhood → Set.range other = Set.range orbit",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each such orbit gives a nonconstant travelling-wave solution $u_i(x,t)=U_i(x+ct)$ of the spatial replicator equation.",
+      "id": "travelling-wave-consequence",
+      "lean_fragment": "    let field : ℝ → Phase → Phase := fun c q =>\n      (q.2, fun i => (c * q.2 i - q.1 i * (payoff q.1 i - meanPayoff q.1)) / D)\n    let equilibrium : Phase := (fun _ => 1 / (n : ℝ), fun _ => 0)\n    let periodicSolution : ℝ → (ℝ → Phase) → ℝ → Prop := fun c orbit period =>\n      0 < period ∧ Function.Periodic orbit period ∧\n        (∃ x y : ℝ, orbit x ≠ orbit y) ∧\n        ∀ x : ℝ, HasDerivAt orbit (field c (orbit x)) x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8d0ab13fc923b1ab28a080ca48d23cba82086fc",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies a simple conjugate eigenvalue pair crossing the imaginary axis as speed varies and a local branch of isolated periodic profiles in the interior of the population simplex.",
+      "credit": "Matthew Visomirski and Christopher Griffin posed Conjecture One in the first arXiv version. Their five-cycle and six-cycle analyses build on the negative-bias three-cycle work of Griffin, Mummah and deForest and related higher-order work of Griffin, Feng and Wu.",
+      "motivation": "Periodic orbits in the travelling-wave equations produce waves in the spatial replicator equation. The authors ask how far this mechanism extends across cycle lengths and bias signs.",
+      "statement": "For every such $n,a,D$, suppose that either $n$ is odd and $a<0$, or $n\\ge 5$ and $a>0$. Does the travelling-wave system undergo a Hopf bifurcation with a limit cycle at the uniform equilibrium as the speed parameter $c$ varies?\n\nMore precisely, is there a speed $c_0\\ne 0$ at which a simple pair of eigenvalues $\\pm i\\omega$, with $\\omega>0$, crosses the imaginary axis with nonzero derivative of its real part and all other eigenvalues lie off the imaginary axis? On one side of $c_0$, for every nonzero speed $c$ sufficiently close to $c_0$, the conjecture requires a nonconstant periodic solution $(U,V)$ whose orbit is isolated among periodic orbits at that speed. The profiles must satisfy $U_i(z)>0$ for all $i,z$ and $\\sum_i U_i(z)=1$ for all $z$. As $c$ tends to $c_0$ on that side, the orbits can be chosen to approach the uniform equilibrium uniformly in $z$, with least periods tending to $2\\pi/\\omega$.\n\nEach such orbit gives a nonconstant travelling-wave solution $u_i(x,t)=U_i(x+ct)$ of the spatial replicator equation.",
+      "title": "Visomirski–Griffin conjecture on travelling waves in biased cycles"
+    },
+    "zh": {
+      "contribution": "形式化明确了波速变化时一对简单共轭特征值横穿虚轴，并要求种群单纯形内部出现孤立周期轨道的局部分支。",
+      "credit": "Matthew Visomirski 与 Christopher Griffin 在第一版预印本提出猜想一。他们分析了五环与六环，并引用 Griffin、Mummah 与 deForest 的负偏置三环工作，以及 Griffin、Feng 与 Wu 关于高阶相互作用的研究。",
+      "motivation": "行波方程中的周期轨道给出空间复制子方程的行波。原作者询问这一机制能否推广到指定的环长与偏置符号。",
+      "statement": "对每组上述 $n,a,D$，假设 $n$ 为奇数且 $a<0$，或者 $n\\ge 5$ 且 $a>0$。随波速参数 $c$ 变化，行波系统是否在均匀平衡处发生带极限环的 Hopf 分岔？\n\n具体而言，是否存在波速 $c_0\\ne 0$，使一对单特征值 $\\pm i\\omega$（$\\omega>0$）横穿虚轴，实部对波速的导数非零，且其余特征值均位于虚轴之外？猜想要求在 $c_0$ 的某一侧，对每个充分接近 $c_0$ 的非零波速 $c$，都有非常值周期解 $(U,V)$，且其轨道在该波速的周期轨道中孤立。对所有 $i,z$ 须有 $U_i(z)>0$，且对所有 $z$ 须有 $\\sum_i U_i(z)=1$。当 $c$ 从该侧趋向 $c_0$ 时，可以选取在 $z$ 上一致趋向均匀平衡的轨道，其最小正周期趋向 $2\\pi/\\omega$。\n\n每条这样的轨道给出空间复制子方程的一个非常值行波解 $u_i(x,t)=U_i(x+ct)$。",
+      "title": "Visomirski–Griffin 有偏环行波猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011022-78C3-VisomirskiGriffinBiasedCycleTravellingWaveConjecture",
+  "review_scope": {
+    "boundary_cases": "The four-cycle and zero bias are outside the numbered claim. Length three is included under negative bias, and length five under positive bias.",
+    "correspondence": {
+      "conclusion": "A simple conjugate pair crosses at a nonzero speed, with a one-sided branch of isolated periodic profiles inducing travelling waves.",
+      "correspondence": "The characteristic factors encode the uniform-phase Jacobian. Periodic phase solutions give the travelling-wave conclusion via the substitution in Section Three.",
+      "definitions": "Section Two fixes the directed bias and modular indices. Equations Six and Seven fix the spatial model and its first-order travelling system.",
+      "hypotheses": "The formal statement preserves the lower bounds on cycle length, bias and diffusion, the excluded four-cycle, and both parity and bias alternatives.",
+      "reviewer": "site-review-_aBWkqauAn9ElaECd1RXvVBJPozUlvB-LXsCfAlqq8E",
+      "scope": "The claim concerns local Hopf limit cycles in the two admissible ranges identified by the authors. Conjecture Two asks a separate question about stationary profiles after specified initial data.",
+      "source_statement": "Conjecture One at the end of Section Three, across pages fourteen and fifteen of the first arXiv version, is the independent original question."
+    },
+    "dependencies": "The target uses Mathlib for finite sums, derivatives, complex numbers, norms and periodicity. The mathematical correspondence uses the paper’s biased payoff and travelling-wave reduction.",
+    "domains": "Natural cycle lengths, real bias, common real diffusion, real signed speeds and real profiles on the population and velocity phase space.",
+    "nonvacuity": "Both bias branches contain cycles. Positive neighborhood radii and strictly positive least periods are required, and the branch orbits must be nonconstant.",
+    "preparer": "site-publication-a8d0ab13fc923b1ab28a080ca48d23cba82086fc",
+    "reviewer": "site-review-_aBWkqauAn9ElaECd1RXvVBJPozUlvB-LXsCfAlqq8E",
+    "source_sha256": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a",
+    "target_digest": "e0ddf5b2a50409872255f1a7e2c8a69fa0e8b6f636ebf9cae78c108876e2774e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Visomirski",
+      "Christopher Griffin"
+    ],
+    "locator": "Section Three, Generalizations and Conjecture, Conjecture One, pages fourteen and fifteen. Section Two defines the biased cycle and Section Three gives the spatial and travelling-wave equations.",
+    "path": "README.md",
+    "prior_credit": "Visomirski and Griffin posed the general conjecture and give the five-cycle and six-cycle analyses in Section Three. They cite Griffin, Mummah and deForest for the negative-bias three-cycle and Griffin, Feng and Wu for related higher-order interactions. The authors leave the general Hopf and limit-cycle argument for future work.",
+    "revision": "a8d0ab13fc923b1ab28a080ca48d23cba82086fc",
+    "sha256": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a"
+  },
+  "source_digest": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a",
+  "sources": {
+    "README.md": {
+      "sha256": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a D : ℝ),\n    3 ≤ n → n ≠ 4 → -1 < a → 0 < D →\n    ((Odd n ∧ a < 0) ∨ (0 < a ∧ 5 ≤ n)) →\n    let Phase := (Fin n → ℝ) × (Fin n → ℝ)\n    let previous : Fin n → Fin n := fun i =>\n      ⟨(i.val + (n - 1)) % n, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩\n    let next : Fin n → Fin n := fun i =>\n      ⟨(i.val + 1) % n, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩\n    let payoff : (Fin n → ℝ) → Fin n → ℝ := fun u i =>\n      (1 + a) * u (previous i) - u (next i)\n    let meanPayoff : (Fin n → ℝ) → ℝ := fun u =>\n      Finset.univ.sum (fun i : Fin n => u i * payoff u i)\n    let field : ℝ → Phase → Phase := fun c q =>\n      (q.2, fun i => (c * q.2 i - q.1 i * (payoff q.1 i - meanPayoff q.1)) / D)\n    let equilibrium : Phase := (fun _ => 1 / (n : ℝ), fun _ => 0)\n    let periodicSolution : ℝ → (ℝ → Phase) → ℝ → Prop := fun c orbit period =>\n      0 < period ∧ Function.Periodic orbit period ∧\n        (∃ x y : ℝ, orbit x ≠ orbit y) ∧\n        ∀ x : ℝ, HasDerivAt orbit (field c (orbit x)) x\n    let modeValue : Fin n → ℂ := fun k =>\n      if k.val = 0 then Complex.ofReal (-a / (n : ℝ)) else\n        let angle : ℝ := 2 * Real.pi * (k.val : ℝ) / (n : ℝ)\n        Complex.ofReal (a * Real.cos angle / (n : ℝ)) -\n          Complex.ofReal ((2 + a) * Real.sin angle / (n : ℝ)) * Complex.I\n    let characteristic : Fin n → ℝ → ℂ → ℂ := fun k c eigenvalue =>\n      Complex.ofReal D * eigenvalue ^ 2 - Complex.ofReal c * eigenvalue + modeValue k\n    ∃ c₀ ω : ℝ, c₀ ≠ 0 ∧ 0 < ω ∧\n      let criticalEigenvalue := Complex.ofReal ω * Complex.I\n      (∃ (mode : Fin n) (eigenvalue : ℝ → ℂ) (slope : ℝ),\n        eigenvalue c₀ = criticalEigenvalue ∧\n        ContinuousAt eigenvalue c₀ ∧\n        HasDerivAt (fun c => (eigenvalue c).re) slope c₀ ∧ slope ≠ 0 ∧\n        2 * Complex.ofReal D * criticalEigenvalue - Complex.ofReal c₀ ≠ 0 ∧\n        (∀ k : Fin n, characteristic k c₀ criticalEigenvalue = 0 → k = mode) ∧\n        (∀ (k : Fin n) (β : ℝ),\n          characteristic k c₀ (Complex.ofReal β * Complex.I) = 0 → β = ω ∨ β = -ω) ∧\n        ∃ radius : ℝ, 0 < radius ∧\n          ∀ c : ℝ, |c - c₀| < radius → characteristic mode c (eigenvalue c) = 0) ∧\n      ∃ side : ℝ, (side = 1 ∨ side = -1) ∧\n        ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n          ∀ c : ℝ, 0 < side * (c - c₀) → side * (c - c₀) < δ →\n            ∃ (orbit : ℝ → Phase) (period : ℝ), c ≠ 0 ∧\n              periodicSolution c orbit period ∧\n              (∀ p : ℝ, 0 < p → Function.Periodic orbit p → period ≤ p) ∧\n              |period - 2 * Real.pi / ω| < ε ∧\n              (∀ x : ℝ, ‖orbit x - equilibrium‖ < ε ∧\n                (∀ i : Fin n, 0 < (orbit x).1 i) ∧\n                Finset.univ.sum (orbit x).1 = 1) ∧\n              ∃ neighborhood : Set Phase,\n                IsOpen neighborhood ∧ Set.range orbit ⊆ neighborhood ∧\n                ∀ (other : ℝ → Phase) (p : ℝ), periodicSolution c other p →\n                  Set.range other ⊆ neighborhood → Set.range other = Set.range orbit\n",
+    "state": "preparing",
+    "target_digest": "e0ddf5b2a50409872255f1a7e2c8a69fa0e8b6f636ebf9cae78c108876e2774e"
+  },
+  "target_id": "proposition"
+}

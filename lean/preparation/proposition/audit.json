@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length three and diffusion arbitrarily close to zero from above remain in the domain. Length four, zero diffusion, and bias minus one are excluded.",
+      "clause": "parameter-domain",
+      "conclusion": "Every triple satisfying these restrictions and one of the two bias cases is subject to the existence conclusion. The critical speed may depend on the triple.",
+      "definitions": "The natural number counts the vertices of the directed cycle. The real diffusion coefficient is common to every species in the one-dimensional equation.",
+      "dependencies": "Section Two on pages four and five defines the cyclic bias. The spatial model and its positive diffusion range occur on pages ten and eleven.",
+      "hypotheses": "The cycle has at least three vertices, the four-cycle is excluded, the bias exceeds minus one, and the diffusion is strictly positive.",
+      "nonvacuity": "A three-cycle with bias negative one half and unit diffusion meets the domain and the first bias case.",
+      "quantifiers": "The target quantifies over every natural cycle length and every real bias and common diffusion coefficient before it states the bifurcation claim.",
+      "scope_and_credit": "Visomirski and Griffin state the general cycle-length claim in the first arXiv version on pages fourteen and fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative-bias six-cycle falls outside this quantified range even though the paper gives a separate analysis. Zero bias is discussed following the conjecture.",
+      "clause": "bias-and-parity",
+      "conclusion": "Each permitted alternative gives the same Hopf and limit-cycle conclusion and hence the same kind of travelling-wave existence assertion.",
+      "definitions": "Oddness is the ordinary parity of the cycle length. The positive and negative bias conditions refer to the same payoff parameter throughout.",
+      "dependencies": "Both alternatives occur explicitly in the numbered conjecture. The negative-bias six-cycle example is on page thirteen.",
+      "hypotheses": "Negative bias is included for odd cycle lengths. Positive bias is included for every length from five onward.",
+      "nonvacuity": "The negative branch includes length three with bias negative one half. The positive branch includes length five with bias positive one half.",
+      "quantifiers": "The two alternatives are disjoined inside the hypothesis for each cycle length, bias and diffusion. Each permitted triple has its own speed witness.",
+      "scope_and_credit": "The target keeps the two branches of Visomirski and Griffin’s Conjecture One. Their stationary-wave Conjecture Two is separately numbered.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor of the first index wraps to the last and the successor of the last wraps to the first. Boundary components vanish in the reaction when their population is zero.",
+      "clause": "cyclic-reaction",
+      "conclusion": "The reaction is the population component multiplied by its own payoff minus the mean payoff, with the same sign in both the frozen text and Lean.",
+      "definitions": "The payoff uses the modular predecessor with weight one plus the bias and the successor with weight negative one. The mean payoff is the population-weighted sum.",
+      "dependencies": "Equation One gives the quadratic mean payoff and Section Two fixes the directed matrix. Equation Seven uses that same quadratic mean payoff.",
+      "hypotheses": "The allowed cycle lengths make predecessor and successor distinct. The bias bound keeps the predecessor coefficient positive.",
+      "nonvacuity": "At the uniform population, each payoff equals the mean payoff. The same reaction is defined on nonuniform population profiles.",
+      "quantifiers": "The definitions apply to every species index and each real population vector at a point of the spatial or travelling-wave profile.",
+      "scope_and_credit": "The biased Volterra lattice is defined by Visomirski and Griffin in Section Two, on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both signs of the real speed are allowed by the coordinate convention. Zero speed defines an ordinary differential equation and the conjectured travelling branch uses nonzero speeds.",
+      "clause": "travelling-wave-system",
+      "conclusion": "The first derivative of the population is the velocity, and diffusion times the derivative of velocity is speed times velocity minus the reaction.",
+      "definitions": "The phase contains the population profile and its first profile derivative. The coordinate increases with the signed speed times time.",
+      "dependencies": "Equations Six and Seven on page ten give the spatial equation and its travelling-wave reduction. The reduction uses the chain rule with a signed speed.",
+      "hypotheses": "A common strictly positive diffusion coefficient allows division in the second equation. The sign of the speed follows the chosen travelling coordinate.",
+      "nonvacuity": "The uniform profile with zero velocity solves the system at every speed. A nonconstant orbit is required separately for the limit cycle.",
+      "quantifiers": "One real speed is held fixed along each orbit. The two first-order equations apply at every real profile coordinate and every species index.",
+      "scope_and_credit": "The target uses the one-dimensional spatial model of Section Three and the corresponding travelling-wave equations of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniform phase is an interior population point for the minimum admitted length as well as for larger cycles.",
+      "clause": "uniform-equilibrium",
+      "conclusion": "The reaction vanishes at the uniform profile, so both entries of the travelling-wave vector field vanish at the stated uniform phase.",
+      "definitions": "All population coordinates are the reciprocal of the cycle length and all velocity coordinates are zero.",
+      "dependencies": "Section Two identifies the interior fixed point on pages four and five. Section Three adds zero velocity to every spatial-system fixed point.",
+      "hypotheses": "The positive cycle length gives positive equal coordinates summing to one. The circulant payoff gives equal payoffs to all species there.",
+      "nonvacuity": "The uniform point exists explicitly for each permitted cycle length and is the equilibrium at which the spectrum and local branch are tested.",
+      "quantifiers": "The uniform phase is specified for every admissible parameter triple and is an equilibrium for every choice of speed.",
+      "scope_and_credit": "The local interpretation follows the uniform-equilibrium spectral calculations in the paper’s five-cycle and six-cycle analyses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero frequency is excluded by positive frequency and the all-mode test. The constant mode has nonzero real reaction eigenvalue for either permitted bias sign and contributes no imaginary root at nonzero speed.",
+      "clause": "simple-hopf-crossing",
+      "conclusion": "Conjugation of the real linearized system supplies the negative imaginary partner. The all-mode test places every eigenvalue except the simple pair off the imaginary axis.",
+      "definitions": "The linearization at the uniform phase has Fourier modes of the biased payoff. The constant reaction mode includes the derivative of the mean payoff. Each travelling-wave mode gives a quadratic characteristic factor.",
+      "dependencies": "Linearizing the reaction from Section Two and the first-order system in Equation Seven gives the Fourier factors. Their signs follow from using predecessor and successor shifts in that order.",
+      "hypotheses": "The branch takes the positive imaginary root at the critical speed. The quadratic derivative is nonzero there, that root is unique to its mode, and the derivative of its real part with respect to speed is nonzero.",
+      "nonvacuity": "The interval of root validity has positive radius and contains the critical speed. The crossing condition is a derivative of the real part, which enforces an actual crossing.",
+      "quantifiers": "For each admissible triple there must exist a nonzero critical speed, a positive frequency, and a root branch defined locally in speed. The other-mode checks quantify over all modes.",
+      "scope_and_credit": "This is the explicit local simple-pair and crossing interpretation of the numbered Hopf claim, following the speed-dependent spectra on pages ten through fourteen and the proof discussion on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The side condition excludes the bifurcation speed itself. The limiting period is finite and positive by the frequency condition. The interval can be shortened to avoid zero speed.",
+      "clause": "one-sided-limit-cycles",
+      "conclusion": "The positive period is least among all positive periods. The orbit converges uniformly to the uniform phase and its least period tends to the linearized period on the chosen side.",
+      "definitions": "A periodic solution is a differentiable nonconstant phase orbit with a positive period. Isolation means no distinct orbit range of a periodic solution at that speed lies within an open neighborhood of the range.",
+      "dependencies": "Page two defines the population simplex. Equation Seven gives the phase derivative. The local limit and period impose the small-amplitude Hopf interpretation in the frozen reading.",
+      "hypotheses": "The orbit solves Equation Seven at a nonzero speed. All population coordinates are positive and their sum is one at every profile coordinate.",
+      "nonvacuity": "Each positive interval contains speeds on its chosen side. The requirement for two unequal phase values excludes the equilibrium as an orbit witness.",
+      "quantifiers": "One side is fixed for each critical speed. For every positive tolerance a positive interval on that side works for every speed in the interval, with orbit and period witnesses at that speed.",
+      "scope_and_credit": "Conjecture One asks for a limit cycle. The discussion immediately following the conjecture describes showing stability through the first Lyapunov coefficient, beyond the numbered existence conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant population profile would have zero velocity at every point, which would make the phase orbit constant. The orbit condition rules that out.",
+      "clause": "travelling-wave-consequence",
+      "conclusion": "The first equation identifies velocity with the derivative of the profile. The second equation and the chain rule then give the spatial replicator equation for the travelling substitution.",
+      "definitions": "The wave is the population component of the phase orbit evaluated at position plus signed speed times time. Its spatial period is inherited from the profile.",
+      "dependencies": "The first-order system gives two profile derivatives and the travelling substitution yields the partial derivatives in Equation Six, as described on page ten.",
+      "hypotheses": "The orbit solves the two first-order equations, has positive populations summing to one, and has nonzero speed and a nonconstant phase.",
+      "nonvacuity": "The travelling-wave consequence uses each actual nonconstant periodic witness in the Hopf branch. Positivity and normalization carry over under the substitution.",
+      "quantifiers": "For any orbit obtained at a speed on the selected branch, the travelling substitution supplies a solution at every real position, time and species index.",
+      "scope_and_credit": "Both alternatives of Visomirski and Griffin’s Conjecture One state the travelling-wave consequence in this direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c086a49502947bbffb5d560bde6bef6c80fa8220d86bb8dfe7278e1c4faff2d",
+  "repository": "lean4human/L4H-20261212-011022-78C3-VisomirskiGriffinBiasedCycleTravellingWaveConjecture",
+  "reviewer_operation": "site-review-_aBWkqauAn9ElaECd1RXvVBJPozUlvB-LXsCfAlqq8E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version states both cycle and bias alternatives and their shared Hopf, limit-cycle and travelling-wave conclusions across pages fourteen and fifteen. Sections One through Three supply the simplex, the bias convention, the uniform equilibrium and the spatial and travelling-wave equations. The frozen statement spells out the local spectral crossing and isolated periodic branch at that equilibrium, including the period limit. The eight anchored clauses cover these obligations and the direction from the phase orbit to the spatial solution. The independently numbered stationary-wave conjecture has its own initial data and is outside this claim.",
+  "source_digest": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a",
+  "target_id": "proposition"
+}
