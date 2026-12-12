@@ -24,6 +24,30 @@
           "value": "该猜想询问小环中出现的行波机制是否推广到指定的环长和偏置范围，并将行波系统中周期轨道的产生与空间复制子方程的行波存在性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The four-cycle and zero bias are outside the numbered claim. Length three is included under negative bias, and length five under positive bias.",
+        "correspondence": {
+          "conclusion": "A simple conjugate pair crosses at a nonzero speed, with a one-sided branch of isolated periodic profiles inducing travelling waves.",
+          "correspondence": "The characteristic factors encode the uniform-phase Jacobian. Periodic phase solutions give the travelling-wave conclusion via the substitution in Section Three.",
+          "definitions": "Section Two fixes the directed bias and modular indices. Equations Six and Seven fix the spatial model and its first-order travelling system.",
+          "hypotheses": "The formal statement preserves the lower bounds on cycle length, bias and diffusion, the excluded four-cycle, and both parity and bias alternatives.",
+          "reviewer": "site-review-_aBWkqauAn9ElaECd1RXvVBJPozUlvB-LXsCfAlqq8E",
+          "scope": "The claim concerns local Hopf limit cycles in the two admissible ranges identified by the authors. Conjecture Two asks a separate question about stationary profiles after specified initial data.",
+          "source_statement": "Conjecture One at the end of Section Three, across pages fourteen and fifteen of the first arXiv version, is the independent original question."
+        },
+        "dependencies": "The target uses Mathlib for finite sums, derivatives, complex numbers, norms and periodicity. The mathematical correspondence uses the paper’s biased payoff and travelling-wave reduction.",
+        "domains": "Natural cycle lengths, real bias, common real diffusion, real signed speeds and real profiles on the population and velocity phase space.",
+        "evidence": {
+          "audit_sha256": "f112ba33c83e11951c04f6eaea45c0e78804eae4ed76f72593772f22c5dad4a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c086a49502947bbffb5d560bde6bef6c80fa8220d86bb8dfe7278e1c4faff2d"
+        },
+        "nonvacuity": "Both bias branches contain cycles. Positive neighborhood radii and strictly positive least periods are required, and the branch orbits must be nonconstant.",
+        "preparer": "site-publication-a8d0ab13fc923b1ab28a080ca48d23cba82086fc",
+        "reviewer": "site-review-_aBWkqauAn9ElaECd1RXvVBJPozUlvB-LXsCfAlqq8E",
+        "source_sha256": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a",
+        "target_digest": "e0ddf5b2a50409872255f1a7e2c8a69fa0e8b6f636ebf9cae78c108876e2774e"
+      },
       "source": {
         "authors": [
           "Matthew Visomirski",
@@ -35,7 +59,7 @@
         "revision": "a8d0ab13fc923b1ab28a080ca48d23cba82086fc",
         "sha256": "dc6e98686bbb7b87e924e827b439514e633881380c67aae58e7c8bdd8bde840a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0ddf5b2a50409872255f1a7e2c8a69fa0e8b6f636ebf9cae78c108876e2774e"
     }
   }
